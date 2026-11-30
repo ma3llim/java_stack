@@ -11,4 +11,17 @@ public class Sample {
         System.out.println("------------------");
         System.out.println(data.stream().flatMap(List::stream).toList().toString());
     }
+
+    class Node {
+        int data;
+        Node left;
+        Node right;
+
+        Node(int data) {
+            this.data = data;
+            this.left = null;
+            this.right = null;
+        }
+    }
+
 }
