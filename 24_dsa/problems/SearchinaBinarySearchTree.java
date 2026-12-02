@@ -3,7 +3,7 @@ package problems;
 import blocks.TreeNode;
 
 public class SearchinaBinarySearchTree {
-    public static TreeNode searchBST(TreeNode root, int val) {
+    public static TreeNode searchBSTBruteForce(TreeNode root, int val) {
         if (root == null || root.val == val) {
             return root;
         }
@@ -13,6 +13,20 @@ public class SearchinaBinarySearchTree {
         }
 
         return searchBST(root.right, val);
+    }
+
+    public static TreeNode searchBST(TreeNode root, int val) {
+        while (root != null) {
+            if (root.val == val) {
+                return root;
+            } else if (val < root.val) {
+                root = root.left;
+            } else if (val > root.val) {
+                root = root.right;
+            }
+        }
+
+        return null;
     }
 
     public static void main(String[] args) {
