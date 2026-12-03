@@ -9,7 +9,7 @@ import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 @Service
 @Slf4j
@@ -32,20 +32,18 @@ public class ProductService {
                 productId, product.title(), product.price(), product.quantity());
 
         // publish event to kafka
-        CompletableFuture<SendResult<String, ProductCreatedEvent>> future = kafkaTemplate.send("product-created-events-topic", productId, event);
+        try {
+            SendResult<String, ProductCreatedEvent> result = kafkaTemplate
+                    .send("product-created-events-topic", productId, event).get();
 
-        future.whenComplete((result, exception) -> {
-            if (exception == null) {
-                log.info("Message sent successfully!");
-                log.info("Topic: {}", result.getRecordMetadata().topic());
-                log.info("Partition: {}", result.getRecordMetadata().partition());
-                log.info("Offset: {}", result.getRecordMetadata().offset());
-            } else {
-                log.error("Failed to send message", exception);
-            }
-        });
-        log.info("********** Returning Product Id");
-        future.join();
+            log.info("*** Result:  ***");
+            log.info("Partition: {}", result.getRecordMetadata().partition());
+            log.info("Topic: {}", result.getRecordMetadata().topic());
+            log.info("Topic: {}", result.getRecordMetadata().offset());
+        } catch (InterruptedException | ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+
         return savedProduct.getProductId();
     }
 }
