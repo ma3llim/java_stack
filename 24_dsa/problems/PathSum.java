@@ -3,7 +3,7 @@ package problems;
 import blocks.TreeNode;
 
 public class PathSum {
-    public static boolean hasPathSum(TreeNode root, int targetSum) {
+    public static boolean hasPathSumBruteForce(TreeNode root, int targetSum) {
         if (root == null) {
             return false;
         }
@@ -14,7 +14,26 @@ public class PathSum {
             return targetSum == 0;
         }
 
-        return hasPathSum(root.left, targetSum) || hasPathSum(root.right, targetSum);
+        return hasPathSumBruteForce(root.left, targetSum) || hasPathSumBruteForce(root.right, targetSum);
+    }
+
+    public static boolean hasPathSum(TreeNode root, int targetSum) {
+        int sum = 0;
+        return dfs(root, targetSum, sum);
+    }
+
+    public static boolean dfs(TreeNode root, int targetSum, int sum) {
+        if (root == null) {
+            return false;
+        }
+
+        sum += root.val;
+
+        if (root.left == null && root.right == null) {
+            return sum == targetSum;
+        }
+
+        return dfs(root.left, targetSum, sum) || dfs(root.right, targetSum, sum);
     }
 
     public static void main(String[] args) {
