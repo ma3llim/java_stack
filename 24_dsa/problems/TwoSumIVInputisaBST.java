@@ -1,12 +1,14 @@
 package problems;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import blocks.TreeNode;
 
 public class TwoSumIVInputisaBST {
-    public static boolean findTarget(TreeNode root, int k) {
+    public static boolean findTargetBruteForce(TreeNode root, int k) {
         List<Integer> list = new ArrayList<>();
         inorder(root, k, list);
 
@@ -35,6 +37,28 @@ public class TwoSumIVInputisaBST {
         inorder(root.left, k, list);
         list.add(root.val);
         inorder(root.right, k, list);
+    }
+
+    public static boolean findTarget(TreeNode root, int k) {
+        Set<Integer> seen = new HashSet<>();
+
+        return dfs(root, k, seen);
+    }
+
+    public static boolean dfs(TreeNode root, int k, Set<Integer> seen) {
+        if (root == null) {
+            return false;
+        }
+
+        int compliant = k - root.val;
+
+        if (seen.contains(compliant)) {
+            return true;
+        }
+
+        seen.add(root.val);
+
+        return dfs(root.left, k, seen) || dfs(root.right, k, seen);
     }
 
     public static void main(String[] args) {
