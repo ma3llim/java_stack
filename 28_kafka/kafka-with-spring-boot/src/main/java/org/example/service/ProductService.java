@@ -45,6 +45,7 @@ public class ProductService {
             }
         });
         log.info("********** Returning Product Id");
+        future.join();
         return savedProduct.getProductId();
     }
 }
