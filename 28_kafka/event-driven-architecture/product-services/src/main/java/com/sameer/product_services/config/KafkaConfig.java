@@ -1,5 +1,6 @@
 package com.sameer.product_services.config;
 
+import com.sameer.constants.KafkaTopics;
 import com.sameer.core.ProductCreatedEvent;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.clients.producer.ProducerConfig;
@@ -71,7 +72,7 @@ public class KafkaConfig {
 
     @Bean
     NewTopic createTopic() {
-        return TopicBuilder.name("product-created-events-topic")
+        return TopicBuilder.name(KafkaTopics.PRODUCT_CREATED)
                 .partitions(3).replicas(1)
                 .build();
     }
