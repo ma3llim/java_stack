@@ -1,5 +1,6 @@
 package com.sameer.product_services.service;
 
+import com.sameer.core.ProductCreatedEvent;
 import com.sameer.product_services.dto.CreateProduct;
 import com.sameer.product_services.entity.Product;
 import com.sameer.product_services.repository.ProductRepository;

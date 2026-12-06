@@ -1,4 +1,4 @@
-package com.sameer.product_services.service;
+package com.sameer.core;
 
 import java.math.BigDecimal;
 

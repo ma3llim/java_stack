@@ -1,6 +1,6 @@
 package com.sameer.product_services.config;
 
-import com.sameer.product_services.service.ProductCreatedEvent;
+import com.sameer.core.ProductCreatedEvent;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.springframework.beans.factory.annotation.Value;
