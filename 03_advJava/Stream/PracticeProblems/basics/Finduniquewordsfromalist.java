@@ -1,4 +1,4 @@
-package PracticeProblems;
+package PracticeProblems.basics;
 
 import java.util.List;
 import java.util.stream.Collectors;
