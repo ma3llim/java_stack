@@ -15,5 +15,6 @@ public class ProductCreatedEventHandler {
     @KafkaHandler
     public void handle(ProductCreatedEvent productCreatedEvent) {
         log.info("Received a new Event: {}", productCreatedEvent);
+        throw new RuntimeException("Testing DLT");
     }
 }

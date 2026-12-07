@@ -71,9 +71,16 @@ public class KafkaConfig {
 
 
     @Bean
-    NewTopic createTopic() {
+    public NewTopic createTopic() {
         return TopicBuilder.name(KafkaTopics.PRODUCT_CREATED)
                 .partitions(3).replicas(1)
+                .build();
+    }
+
+    @Bean
+    public NewTopic productCreatedDltTopic() {
+        return TopicBuilder.name(KafkaTopics.PRODUCT_CREATED_DLT)
+                .partitions(3).replicas(3)
                 .build();
     }
 }
