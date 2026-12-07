@@ -1,6 +1,8 @@
 package com.sameer.email_services.config;
 
 import com.sameer.core.ProductCreatedEvent;
+import com.sameer.email_services.exception.NotRetryableException;
+import com.sameer.email_services.exception.RetryableException;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -75,10 +77,16 @@ public class KafkaConsumerConfiguration {
     public DefaultErrorHandler kafkaErrorHandler(KafkaTemplate<String, Object> kafkaTemplate) {
         DeadLetterPublishingRecoverer recoverer = new DeadLetterPublishingRecoverer(kafkaTemplate);
 
+
         // 1-second delay, 2 retries after initial attempt
         FixedBackOff backOff = new FixedBackOff(1000L, 2L);
 
-        return new DefaultErrorHandler(recoverer, backOff);
+        DefaultErrorHandler errorHandler = new DefaultErrorHandler(recoverer, backOff);
+
+        // Exception classifications
+        errorHandler.addRetryableExceptions(RetryableException.class);
+        errorHandler.addNotRetryableExceptions(NotRetryableException.class);
+        return errorHandler;
     }
 
     // Kafka Listener Container Factory

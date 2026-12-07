@@ -2,6 +2,7 @@ package com.sameer.email_services.handler;
 
 import com.sameer.constants.KafkaTopics;
 import com.sameer.core.ProductCreatedEvent;
+import com.sameer.email_services.exception.NotRetryableException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaHandler;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -15,6 +16,10 @@ public class ProductCreatedEventHandler {
     @KafkaHandler
     public void handle(ProductCreatedEvent productCreatedEvent) {
         log.info("Received a new Event: {}", productCreatedEvent);
-        throw new RuntimeException("Testing DLT");
+
+        throw new NotRetryableException(
+                "Testing non-retryable exception"
+        );
+
     }
 }
