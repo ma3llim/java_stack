@@ -77,7 +77,6 @@ public class KafkaConsumerConfiguration {
     public DefaultErrorHandler kafkaErrorHandler(KafkaTemplate<String, Object> kafkaTemplate) {
         DeadLetterPublishingRecoverer recoverer = new DeadLetterPublishingRecoverer(kafkaTemplate);
 
-
         // 1-second delay, 2 retries after initial attempt
         FixedBackOff backOff = new FixedBackOff(1000L, 2L);
 
@@ -86,6 +85,7 @@ public class KafkaConsumerConfiguration {
         // Exception classifications
         errorHandler.addRetryableExceptions(RetryableException.class);
         errorHandler.addNotRetryableExceptions(NotRetryableException.class);
+
         return errorHandler;
     }
 
