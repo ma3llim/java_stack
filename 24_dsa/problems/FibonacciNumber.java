@@ -46,9 +46,29 @@ public class FibonacciNumber {
         return j;
     }
 
+    public static int fibWithDP(int n) {
+        int[] dp = new int[n + 1];
+
+        return solve(n, dp);
+    }
+
+    public static int solve(int n, int[] dp) {
+        if (n <= 1) {
+            return n;
+        }
+
+        if (dp[n] != 0) {
+            return dp[n];
+        }
+
+        dp[n] = solve(n - 1, dp) + solve(n - 2, dp);
+
+        return dp[n];
+    }
+
     public static void main(String[] args) {
-        System.out.println(fib(2));
-        System.out.println(fib(3));
-        System.out.println(fib(4));
+        System.out.println(fibWithDP(2));
+        System.out.println(fibWithDP(3));
+        System.out.println(fibWithDP(4));
     }
 }
