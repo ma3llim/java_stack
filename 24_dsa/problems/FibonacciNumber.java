@@ -88,9 +88,27 @@ public class FibonacciNumber {
         return dp[n];
     }
 
+    public static int fibWithSpaceOptimize(int n) {
+        int prev1 = 0;
+        int prev2 = 1;
+
+        if (n <= 1) {
+            return n;
+        }
+
+        for (int i = 2; i <= n; i++) {
+            int current = prev1 + prev2;
+
+            prev1 = prev2;
+            prev2 = current;
+        }
+
+        return prev2;
+    }
+
     public static void main(String[] args) {
-        System.out.println(fibWithTab(2));
-        System.out.println(fibWithTab(3));
-        System.out.println(fibWithTab(4));
+        System.out.println(fibWithSpaceOptimize(2));
+        System.out.println(fibWithSpaceOptimize(3));
+        System.out.println(fibWithSpaceOptimize(4));
     }
 }
