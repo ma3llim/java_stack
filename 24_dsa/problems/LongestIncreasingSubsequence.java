@@ -1,6 +1,8 @@
 package problems;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class LongestIncreasingSubsequence {
     public static int lengthOfLIS(int[] nums) {
@@ -75,6 +77,33 @@ public class LongestIncreasingSubsequence {
         }
 
         return answer;
+    }
+
+    public static int lengthOfLISBinarySearch(int[] nums) {
+        List<Integer> tails = new ArrayList<>();
+
+        for (int num : nums) {
+            int left = 0;
+            int right = tails.size();
+
+            while (left < right) {
+                int middle = left + (right - left) / 2;
+
+                if (tails.get(middle) < num) {
+                    left = middle + 1;
+                } else {
+                    right = middle;
+                }
+            }
+
+            if (left == tails.size()) {
+                tails.add(num);
+            } else {
+                tails.set(left, num);
+            }
+        }
+
+        return tails.size();
     }
 
     public static void main(String[] args) {
