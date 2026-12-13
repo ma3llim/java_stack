@@ -13,7 +13,7 @@ public class LongestCommonSubsequence {
         }
 
         if (text1.charAt(i) == text2.charAt(j)) {
-            return 1 + solve(i - 1, j, text1, text2);
+            return 1 + solve(i - 1, j - 1, text1, text2);
         }
 
         return Math.max(solve(i - 1, j, text1, text2), solve(i, j - 1, text1, text2));
@@ -42,10 +42,13 @@ public class LongestCommonSubsequence {
         }
 
         if (text1.charAt(i) == text2.charAt(j)) {
-            return dp[i][j] = 1 + solveDP(i - 1, j, text1, text2, dp);
+            return dp[i][j] = 1 + solveDP(i - 1, j - 1, text1, text2, dp);
         }
 
-        return dp[i][j] = Math.max(solveDP(i - 1, j, text1, text2, dp), solveDP(i, j - 1, text1, text2, dp));
+        int skipText1 = solveDP(i - 1, j, text1, text2, dp);
+        int skipText2 = solveDP(i, j - 1, text1, text2, dp);
+
+        return dp[i][j] = Math.max(skipText1, skipText2);
     }
 
     public static void main(String[] args) {
