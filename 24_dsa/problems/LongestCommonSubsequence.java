@@ -1,5 +1,7 @@
 package problems;
 
+import java.util.Arrays;
+
 public class LongestCommonSubsequence {
     public static int longestCommonSubsequence(String text1, String text2) {
         return solve(text1.length() - 1, text2.length() - 1, text1, text2);
@@ -15,6 +17,35 @@ public class LongestCommonSubsequence {
         }
 
         return Math.max(solve(i - 1, j, text1, text2), solve(i, j - 1, text1, text2));
+    }
+
+    public static int longestCommonSubsequenceDP(String text1, String text2) {
+        int n = text1.length();
+        int m = text2.length();
+
+        int[][] dp = new int[n][m];
+
+        for (int[] row : dp) {
+            Arrays.fill(row, -1);
+        }
+
+        return solveDP(n - 1, m - 1, text1, text2, dp);
+    }
+
+    public static int solveDP(int i, int j, String text1, String text2, int[][] dp) {
+        if (i < 0 || j < 0) {
+            return 0;
+        }
+
+        if (dp[i][j] != -1) {
+            return dp[i][j];
+        }
+
+        if (text1.charAt(i) == text2.charAt(j)) {
+            return dp[i][j] = 1 + solveDP(i - 1, j, text1, text2, dp);
+        }
+
+        return dp[i][j] = Math.max(solveDP(i - 1, j, text1, text2, dp), solveDP(i, j - 1, text1, text2, dp));
     }
 
     public static void main(String[] args) {
