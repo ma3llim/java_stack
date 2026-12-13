@@ -57,9 +57,29 @@ public class LongestIncreasingSubsequence {
         return dp[index][prevIndex + 1] = Math.max(pick, notPick);
     }
 
+    public static int lengthOfLISTabulation(int[] nums) {
+        int n = nums.length;
+
+        int[] result = new int[n];
+        Arrays.fill(result, 1);
+
+        int answer = 1;
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (nums[i] > nums[j]) {
+                    result[i] = Math.max(result[i], result[j] + 1);
+                }
+            }
+
+            answer = Math.max(answer, result[i]);
+        }
+
+        return answer;
+    }
+
     public static void main(String[] args) {
-        System.out.println(lengthOfLISDP(new int[] { 10, 9, 2, 5, 3, 7, 101, 18 }));
-        System.out.println(lengthOfLISDP(new int[] { 0, 1, 0, 3, 2, 3 }));
-        System.out.println(lengthOfLISDP(new int[] { 7, 7, 7, 7, 7, 7, 7 }));
+        System.out.println(lengthOfLISTabulation(new int[] { 10, 9, 2, 5, 3, 7, 101, 18 }));
+        System.out.println(lengthOfLISTabulation(new int[] { 0, 1, 0, 3, 2, 3 }));
+        System.out.println(lengthOfLISTabulation(new int[] { 7, 7, 7, 7, 7, 7, 7 }));
     }
 }
