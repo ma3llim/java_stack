@@ -1,6 +1,7 @@
 package PracticeProblems.blocks;
 
 public class Employee {
+    private String employeId;
     private String name;
     private String department;
     private double salary;
@@ -19,6 +20,18 @@ public class Employee {
         this.age = age;
     }
 
+    public Employee(String employeId, String name, String department, double salary, int age) {
+        this.employeId = employeId;
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
+        this.age = age;
+    }
+
+    public String getEmployeId() {
+        return employeId;
+    }
+
     public String getName() {
         return name;
     }
@@ -33,6 +46,10 @@ public class Employee {
 
     public int getAge() {
         return age;
+    }
+
+    public void setEmployeId(String employeId) {
+        this.employeId = employeId;
     }
 
     public void setName(String name) {
