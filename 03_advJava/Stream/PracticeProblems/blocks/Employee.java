@@ -1,35 +1,47 @@
 package PracticeProblems.blocks;
 
 public class Employee {
-    String name;
-    String department;
-    int salary;
+    private String name;
+    private String department;
+    private double salary;
+    private int age;
 
-    public Employee(String name, String department) {
-        this.name = name;
-        this.department = department;
-    }
-
-    public Employee(String name, String department, int salary) {
+    public Employee(String name, String department, double salary, int age) {
         this.name = name;
         this.department = department;
         this.salary = salary;
-    }
-
-    public String getDepartment() {
-        return this.department;
+        this.age = age;
     }
 
     public String getName() {
-        return this.name;
+        return name;
     }
 
-    public int getSalary() {
-        return this.salary;
+    public String getDepartment() {
+        return department;
     }
 
-    @Override
-    public String toString() {
-        return this.name;
+    public double getSalary() {
+        return salary;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public void setSalary(double salary) {
+        this.salary = salary;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
     }
 }
