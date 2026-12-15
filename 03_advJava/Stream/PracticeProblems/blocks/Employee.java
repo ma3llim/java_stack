@@ -6,6 +6,12 @@ public class Employee {
     private double salary;
     private int age;
 
+    public Employee(String name, String department, double salary) {
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
+    }
+
     public Employee(String name, String department, double salary, int age) {
         this.name = name;
         this.department = department;
