@@ -14,9 +14,20 @@ public class Numberof1Bits {
         return count;
     }
 
+    public static int hammingWeightBetter(int n) {
+        int count = 0;
+
+        while (n != 0) {
+            n = n & (n - 1);
+            count++;
+        }
+
+        return count;
+    }
+
     public static void main(String[] args) {
-        System.out.println(hammingWeight(11));
-        System.out.println(hammingWeight(128));
-        System.out.println(hammingWeight(2147483645));
+        System.out.println(hammingWeightBetter(11));
+        System.out.println(hammingWeightBetter(128));
+        System.out.println(hammingWeightBetter(2147483645));
     }
 }
