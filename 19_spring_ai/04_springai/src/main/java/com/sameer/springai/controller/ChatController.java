@@ -17,9 +17,14 @@ import java.util.List;
 @RequestMapping("/api/chat")
 public class ChatController {
     private final ChatClient chatClient;
+    private final ChatClient chatClientWithDefaultPersona;
 
     public ChatController(ChatClient.Builder builder) {
         this.chatClient = builder.build();
+        this.chatClientWithDefaultPersona = builder
+                .defaultSystem("You are a strick technical interview conduction a java backend interview" +
+                        "ask probing follow-up question in your response")
+                .build();
     }
 
     @GetMapping
