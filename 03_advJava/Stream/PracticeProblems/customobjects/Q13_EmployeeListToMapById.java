@@ -1,12 +1,16 @@
-package PracticeProblems.CustomObjects;
+package PracticeProblems.customobjects;
 
 import java.util.Arrays;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import PracticeProblems.blocks.Employee;
+import PracticeProblems.model.Employee;
 
-public class ConvertemployeeListintoaMapusingemployeeID {
+/**
+ * Topic: Custom Objects (Employee)
+ * Q13. Convert employee List into a Map using employee ID.
+ */
+public class Q13_EmployeeListToMapById {
     public static void main(String[] args) {
         Employee e1 = new Employee("101", "Rahul", "IT", 60000, 25);
         Employee e2 = new Employee("102", "Priya", "HR", 45000, 28);
@@ -15,7 +19,7 @@ public class ConvertemployeeListintoaMapusingemployeeID {
         Employee e5 = new Employee("105", "Vikram", "Marketing", 52000, 32);
 
         Map<String, Employee> empMap = Arrays.asList(e1, e2, e3, e4, e5).stream().collect(
-                Collectors.toMap(Employee::getEmployeId, e -> e));
+                Collectors.toMap(Employee::getEmployeeId, e -> e));
 
         System.out.println(empMap);
     }

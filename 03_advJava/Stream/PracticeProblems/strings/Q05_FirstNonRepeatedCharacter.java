@@ -1,16 +1,27 @@
-package PracticeProblems.Stringbasedproblems;
+package PracticeProblems.strings;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-public class Findthefirstnonrepeatedcharacter {
+/**
+ * Topic: String Problems
+ * Q05. Find the first non-repeated character.
+ */
+public class Q05_FirstNonRepeatedCharacter {
     public static void main(String[] args) {
-        String str = "hello";
+        String str = "swiss";
 
-        System.out.println(
-                str.chars().mapToObj(c -> (char) c)
-                        .collect(Collectors.groupingBy(c -> c, Collectors.counting()))
-                        .entrySet().stream().filter(n -> n.getValue() == 1).findFirst().get()
+        // LinkedHashMap keeps insertion order, so "first" really means first in the String.
+        // A plain groupingBy() uses HashMap and the order would be random.
+        Character result = str.chars().mapToObj(c -> (char) c)
+                .collect(Collectors.groupingBy(c -> c, LinkedHashMap::new, Collectors.counting()))
+                .entrySet().stream()
+                .filter(e -> e.getValue() == 1)
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse(null);
 
-        );
+        System.out.println(result); // w
     }
 }

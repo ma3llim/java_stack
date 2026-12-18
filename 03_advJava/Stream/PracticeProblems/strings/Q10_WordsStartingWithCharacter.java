@@ -1,23 +1,22 @@
-package PracticeProblems.Stringbasedproblems;
+package PracticeProblems.strings;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class Findwordsstartingwithaparticularcharacter {
+/**
+ * Topic: String Problems
+ * Q10. Find words starting with a particular character.
+ */
+public class Q10_WordsStartingWithCharacter {
     public static void main(String[] args) {
         String str = "apple banana avocado mango apricot";
         char ch = 'a';
 
-        String[] strArr = str.split(" ");
-        List<String> result = new ArrayList<>();
+        // filter() instead of forEach + list.add(): no side effects, the stream builds the result
+        List<String> result = Arrays.stream(str.split("\\s+"))
+                .filter(word -> word.startsWith(String.valueOf(ch)))
+                .toList();
 
-        Arrays.stream(strArr).forEach(str2 -> {
-            if (str2.startsWith(String.valueOf(ch))) {
-                result.add(str2);
-            }
-        });
-
-        System.out.println(result);
+        System.out.println(result); // [apple, avocado, apricot]
     }
 }

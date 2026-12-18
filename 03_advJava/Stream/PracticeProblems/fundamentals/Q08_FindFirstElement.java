@@ -1,8 +1,12 @@
-package PracticeProblems.basics;
+package PracticeProblems.fundamentals;
 
 import java.util.Arrays;
 
-public class Findthefirstelement {
+/**
+ * Topic: Stream Fundamentals (intermediate operations)
+ * Q08. Find the first element.
+ */
+public class Q08_FindFirstElement {
     public static void main(String[] args) {
         int[] arr = { 10, 20, 30, 40, 50 };
 

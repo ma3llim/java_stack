@@ -1,8 +1,12 @@
-package PracticeProblems.Stringbasedproblems;
+package PracticeProblems.strings;
 
 import java.util.stream.Collectors;
 
-public class Sortcharactersalphabetically {
+/**
+ * Topic: String Problems
+ * Q09. Sort characters alphabetically.
+ */
+public class Q09_SortCharactersAlphabetically {
     public static void main(String[] args) {
         String str = "hello";
 

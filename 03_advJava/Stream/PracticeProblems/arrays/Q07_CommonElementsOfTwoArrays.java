@@ -1,11 +1,15 @@
-package PracticeProblems.Arraybasedproblems;
+package PracticeProblems.arrays;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class Findcommonelementsbetweentwoarrays {
+/**
+ * Topic: Array and Number Problems
+ * Q07. Find common elements between two arrays.
+ */
+public class Q07_CommonElementsOfTwoArrays {
     public static void main(String[] args) {
         int[] arr1 = { 1, 2, 3, 4, 5 };
         int[] arr2 = { 3, 4, 5, 6, 7 };

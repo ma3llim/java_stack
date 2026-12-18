@@ -1,11 +1,15 @@
-package PracticeProblems.CustomObjects;
+package PracticeProblems.customobjects;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-import PracticeProblems.blocks.Employee;
+import PracticeProblems.model.Employee;
 
-public class Groupemployeesbydepartment {
+/**
+ * Topic: Custom Objects (Employee)
+ * Q06. Group employees by department.
+ */
+public class Q06_GroupEmployeesByDepartment {
     public static void main(String[] args) {
         Employee e1 = new Employee("Rahul", "IT", 60000, 25);
         Employee e2 = new Employee("Priya", "HR", 45000, 28);

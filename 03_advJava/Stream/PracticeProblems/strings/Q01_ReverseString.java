@@ -1,9 +1,13 @@
-package PracticeProblems.Stringbasedproblems;
+package PracticeProblems.strings;
 
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class ReverseaStringusingStream {
+/**
+ * Topic: String Problems
+ * Q01. Reverse a String using Stream API.
+ */
+public class Q01_ReverseString {
     public static void main(String[] args) {
         String str = "hello";
 

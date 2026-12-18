@@ -1,8 +1,12 @@
-package PracticeProblems.basics;
+package PracticeProblems.fundamentals;
 
 import java.util.Arrays;
 
-public class Findalloddnumbers {
+/**
+ * Topic: Stream Fundamentals (intermediate operations)
+ * Q02. Find all odd numbers.
+ */
+public class Q02_FindAllOddNumbers {
     public static void main(String[] args) {
         int[] arr = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 

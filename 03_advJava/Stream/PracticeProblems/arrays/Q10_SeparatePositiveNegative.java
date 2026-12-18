@@ -1,11 +1,15 @@
-package PracticeProblems.Arraybasedproblems;
+package PracticeProblems.arrays;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class Separatepositiveandnegativenumbers {
+/**
+ * Topic: Array and Number Problems
+ * Q10. Separate positive and negative numbers.
+ */
+public class Q10_SeparatePositiveNegative {
     public static void main(String[] args) {
         int[] arr = { 10, -5, 20, -15, 0, -2, 30 };
 

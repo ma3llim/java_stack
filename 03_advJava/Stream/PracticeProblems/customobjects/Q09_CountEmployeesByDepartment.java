@@ -1,11 +1,15 @@
-package PracticeProblems.CustomObjects;
+package PracticeProblems.customobjects;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-import PracticeProblems.blocks.Employee;
+import PracticeProblems.model.Employee;
 
-public class Countemployeesineachdepartment {
+/**
+ * Topic: Custom Objects (Employee)
+ * Q09. Count employees in each department.
+ */
+public class Q09_CountEmployeesByDepartment {
     public static void main(String[] args) {
         Employee e1 = new Employee("Rahul", "IT", 60000, 25);
         Employee e2 = new Employee("Priya", "HR", 45000, 28);

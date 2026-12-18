@@ -1,10 +1,14 @@
-package PracticeProblems.Stringbasedproblems;
+package PracticeProblems.strings;
 
 import java.util.Comparator;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class Findthehighestfrequencycharacter {
+/**
+ * Topic: String Problems
+ * Q08. Find the highest-frequency character.
+ */
+public class Q08_HighestFrequencyCharacter {
     public static void main(String[] args) {
         String str = "helloggg";
 

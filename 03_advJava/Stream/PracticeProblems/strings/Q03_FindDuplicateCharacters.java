@@ -1,10 +1,14 @@
-package PracticeProblems.Stringbasedproblems;
+package PracticeProblems.strings;
 
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class Findduplicatecharacters {
+/**
+ * Topic: String Problems
+ * Q03. Find duplicate characters.
+ */
+public class Q03_FindDuplicateCharacters {
     public static void main(String[] args) {
         String str = "hello";
 

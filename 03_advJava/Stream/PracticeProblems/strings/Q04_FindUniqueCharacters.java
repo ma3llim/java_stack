@@ -1,11 +1,15 @@
-package PracticeProblems.Stringbasedproblems;
+package PracticeProblems.strings;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class Finduniquecharacters {
+/**
+ * Topic: String Problems
+ * Q04. Find unique characters.
+ */
+public class Q04_FindUniqueCharacters {
     public static void main(String[] args) {
         String str = "hhello";
         List<Character> unique = str.chars()

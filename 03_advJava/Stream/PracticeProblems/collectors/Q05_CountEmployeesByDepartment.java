@@ -1,40 +1,29 @@
-package PracticeProblems.Collectors;
+package PracticeProblems.collectors;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
-class Employee {
-    String name;
-    String department;
+import PracticeProblems.model.Employee;
 
-    Employee(String name, String department) {
-        this.name = name;
-        this.department = department;
-    }
-
-    public String getDepartment() {
-        return this.department;
-    }
-
-    @Override
-    public String toString() {
-        return this.name;
-    }
-}
-
-public class Countemployeesineachdepartment {
+/**
+ * Topic: Collectors
+ * Q05. Count employees in each department.
+ */
+public class Q05_CountEmployeesByDepartment {
     public static void main(String[] args) {
-        // List
-        Employee e1 = new Employee("Amit", "IT");
-        Employee e2 = new Employee("Priya", "HR");
-        Employee e3 = new Employee("Rahul", "IT");
-        Employee e4 = new Employee("Sneha", "HR");
-        Employee e5 = new Employee("Vikash", "Finance");
+        Employee e1 = new Employee("Amit", "IT", 40000);
+        Employee e2 = new Employee("Priya", "HR", 50000);
+        Employee e3 = new Employee("Rahul", "IT", 45000);
+        Employee e4 = new Employee("Sneha", "HR", 70000);
+        Employee e5 = new Employee("Vikash", "Finance", 80000);
 
         List<Employee> list = Arrays.asList(e1, e2, e3, e4, e5);
 
-        System.out
-                .println(list.stream().collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting())));
+        Map<String, Long> countByDepartment = list.stream()
+                .collect(Collectors.groupingBy(Employee::getDepartment, Collectors.counting()));
+
+        System.out.println(countByDepartment); // {Finance=1, HR=2, IT=2}
     }
 }

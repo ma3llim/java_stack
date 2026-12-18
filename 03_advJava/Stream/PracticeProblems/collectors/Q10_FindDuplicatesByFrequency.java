@@ -1,4 +1,4 @@
-package PracticeProblems.Collectors;
+package PracticeProblems.collectors;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -6,7 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class Findduplicateelementsusingfrequencycounting {
+/**
+ * Topic: Collectors
+ * Q10. Find duplicate elements using frequency counting.
+ */
+public class Q10_FindDuplicatesByFrequency {
     public static void main(String[] args) {
         List<Integer> list = new ArrayList<>(Arrays.asList(1, 2, 2, 3, 3, 3, 4, 5, 5));
         Map<Integer, Long> frequentMap = list.stream().collect(Collectors.groupingBy(n -> n, Collectors.counting()));

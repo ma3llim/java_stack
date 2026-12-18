@@ -1,8 +1,12 @@
-package PracticeProblems.basics;
+package PracticeProblems.fundamentals;
 
 import java.util.Arrays;
 
-public class Findthesumofsquaresofevennumbers {
+/**
+ * Topic: Stream Fundamentals (intermediate operations)
+ * Q11. Find the sum of squares of even numbers.
+ */
+public class Q11_SumOfSquaresOfEvenNumbers {
     public static void main(String[] args) {
         int[] arr = { 10, 20, 30, 40, 50, 60 };
 
