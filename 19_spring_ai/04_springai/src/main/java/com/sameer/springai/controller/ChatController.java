@@ -1,5 +1,6 @@
 package com.sameer.springai.controller;
 
+import com.sameer.springai.controller.advisors.PersonaAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -40,7 +41,9 @@ public class ChatController {
     }
 
     @GetMapping("logging")
-    public String loggingAdvisor(@RequestParam String topic) {
+    public String loggingAdvisor(
+            @RequestParam String persona,
+            @RequestParam String question) {
         SimpleLoggerAdvisor advisor = SimpleLoggerAdvisor.builder()
                 .requestToString(request -> "Request: " + request.prompt())
                 .responseToString(response -> "Response: " + response.getResult())
@@ -52,9 +55,12 @@ public class ChatController {
                 .build();
 
         return chatClient.prompt()
-                .user("Tell me a fun fact about this in 2 lines: " + topic)
-                .advisors(advisor, safeGuardAdvisor)
-                .call()
+                .user(question)
+                .advisors(
+                        advisor,
+                        safeGuardAdvisor,
+                        new PersonaAdvisor(persona, 0)
+                ).call()
                 .content();
     }
 }
