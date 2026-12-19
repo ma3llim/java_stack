@@ -1,6 +1,8 @@
 package com.sameer.springai.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.SystemMessage;
@@ -33,6 +35,25 @@ public class ChatController {
         Prompt prompt = new Prompt(List.of(systemMessage, userMessage));
 
         return chatClient.prompt(prompt)
+                .call()
+                .content();
+    }
+
+    @GetMapping("logging")
+    public String loggingAdvisor(@RequestParam String topic) {
+        SimpleLoggerAdvisor advisor = SimpleLoggerAdvisor.builder()
+                .requestToString(request -> "Request: " + request.prompt())
+                .responseToString(response -> "Response: " + response.getResult())
+                .build();
+
+        SafeGuardAdvisor safeGuardAdvisor = SafeGuardAdvisor.builder()
+                .sensitiveWords(List.of("password", "credit card"))
+                .failureResponse("I'm sorry, can't help you with that")
+                .build();
+
+        return chatClient.prompt()
+                .user("Tell me a fun fact about this in 2 lines: " + topic)
+                .advisors(advisor, safeGuardAdvisor)
                 .call()
                 .content();
     }
