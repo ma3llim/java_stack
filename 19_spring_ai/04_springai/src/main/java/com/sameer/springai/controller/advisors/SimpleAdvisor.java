@@ -17,9 +17,14 @@ public class SimpleAdvisor {
 
     @GetMapping("logging")
     public String loggingAdvisor() {
+        SimpleLoggerAdvisor advisor = SimpleLoggerAdvisor.builder()
+                .requestToString(request -> "Request: " + request.prompt())
+                .responseToString(response -> "Response: " + response.getResult())
+                .build();
+
         return chatClient.prompt()
                 .user("Tell me a fun fact about this in 2 lines: " + "java")
-                .advisors(new SimpleLoggerAdvisor())
+                .advisors(advisor)
                 .call()
                 .content();
     }
