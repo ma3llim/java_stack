@@ -59,11 +59,11 @@ public class ChatController {
         return chatClient.prompt()
                 .user(question)
                 .advisors(
-                        advisor,
-                        safeGuardAdvisor,
-                        new PersonaAdvisor(persona, 0),
-                        new DisclaimerAdvisor(1),
-                        new TimingAdvisor(2)
+                        advisor, // simple logging advisor print request and response
+                        safeGuardAdvisor, // safeguard Advisor
+                        new PersonaAdvisor(persona, 0), // Persona Advisor
+                        new TimingAdvisor(1), // Timing Advisor
+                        new DisclaimerAdvisor(2) // Disclaimer Advisor
                 ).call()
                 .content();
     }
