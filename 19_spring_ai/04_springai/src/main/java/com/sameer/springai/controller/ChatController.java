@@ -2,6 +2,7 @@ package com.sameer.springai.controller;
 
 import com.sameer.springai.controller.advisors.DisclaimerAdvisor;
 import com.sameer.springai.controller.advisors.PersonaAdvisor;
+import com.sameer.springai.controller.advisors.TimingAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -61,7 +62,8 @@ public class ChatController {
                         advisor,
                         safeGuardAdvisor,
                         new PersonaAdvisor(persona, 0),
-                        new DisclaimerAdvisor(1)
+                        new DisclaimerAdvisor(1),
+                        new TimingAdvisor(2)
                 ).call()
                 .content();
     }
