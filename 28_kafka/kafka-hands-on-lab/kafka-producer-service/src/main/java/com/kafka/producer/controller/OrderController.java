@@ -1,0 +1,30 @@
+package com.kafka.producer.controller;
+
+import com.kafka.producer.service.KafkaProducerService;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/orders")
+public class OrderController {
+    private final KafkaProducerService producerService;
+
+    public OrderController(KafkaProducerService producerService) {
+        this.producerService = producerService;
+    }
+
+    @PostMapping
+    public String createOrder(@RequestParam String orderId, @RequestBody String order) {
+        producerService.sendMessage(orderId, order);
+
+        return "Order event sent to Kafka successfully!";
+    }
+
+
+    @PostMapping("/partition")
+    public String sendToPartition(@RequestParam String orderId, @RequestParam int partition, @RequestBody String order) {
+        producerService.sendToSpecificPartition(orderId, order, partition);
+
+        return "Message sent to partition " + partition;
+    }
+
+}
