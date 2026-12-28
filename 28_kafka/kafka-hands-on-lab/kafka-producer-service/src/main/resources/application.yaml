@@ -19,5 +19,11 @@ spring:
           ms: 10
         compression:
           type: lz4
+        max:
+          in:
+            flight:
+              request:
+                per:
+                  connection: 5
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
