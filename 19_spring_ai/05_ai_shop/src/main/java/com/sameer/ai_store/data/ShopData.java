@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
-public class ShopDate {
+public class ShopData {
     private final List<Customer> customers = List.of(
             new Customer("C-1", "Ava Patel", "ava@example.com", true),
             new Customer("C-2", "Ben Carter", "ben@example.com", false)

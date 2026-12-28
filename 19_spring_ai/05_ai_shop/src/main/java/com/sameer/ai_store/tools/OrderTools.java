@@ -1,15 +1,15 @@
 package com.sameer.ai_store.tools;
 
-import com.sameer.ai_store.data.ShopDate;
+import com.sameer.ai_store.data.ShopData;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Component;
 
 @Component
 public class OrderTools {
-    private final ShopDate shopData;
+    private final ShopData shopData;
 
-    public OrderTools(ShopDate shopData) {
+    public OrderTools(ShopData shopData) {
         this.shopData = shopData;
     }
 
