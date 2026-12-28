@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: kafka-producer-service
+
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9096,localhost:9097
