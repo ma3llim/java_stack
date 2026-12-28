@@ -27,4 +27,12 @@ public class OrderController {
         return "Message sent to partition " + partition;
     }
 
+    @PostMapping("/batch-test")
+    public String batchTest() {
+        for (int i = 1; i <= 100; i++) {
+            producerService.sendMessage("BATCH-" + i, "Test message " + i);
+        }
+
+        return "100 messages submitted!";
+    }
 }

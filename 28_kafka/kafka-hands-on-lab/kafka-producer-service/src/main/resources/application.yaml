@@ -13,5 +13,9 @@ spring:
         retry:
           backoff:
             ms: 1000
+        batch:
+          size: 16384
+        linger:
+          ms: 10
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
