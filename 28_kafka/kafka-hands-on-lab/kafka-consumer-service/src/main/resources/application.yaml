@@ -1,0 +1,19 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: kafka-consumer-service
+
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9096,localhost:9097
+
+    consumer:
+      group-id: order-consumer-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+      properties:
+        spring.json.trusted.packages: "*"
