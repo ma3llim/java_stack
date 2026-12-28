@@ -1,5 +1,6 @@
 package com.kafka.producer.service;
 
+import com.kafka.producer.model.OrderEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -13,9 +14,11 @@ import java.util.concurrent.CompletableFuture;
 public class KafkaProducerService {
     private static final String TOPIC = "orders-topic";
     private final KafkaTemplate<String, String> kafkaTemplate;
+    private final KafkaTemplate<String, Object> kafkaTemplateWithObject;
 
-    public KafkaProducerService(KafkaTemplate<String, String> kafkaTemplate) {
+    public KafkaProducerService(KafkaTemplate<String, String> kafkaTemplate, KafkaTemplate<String, Object> kafkaTemplateWithObject) {
         this.kafkaTemplate = kafkaTemplate;
+        this.kafkaTemplateWithObject = kafkaTemplateWithObject;
     }
 
     public void sendToSpecificPartition(String key, String message, int partition) {
@@ -31,17 +34,21 @@ public class KafkaProducerService {
     public CompletableFuture<SendResult<String, String>> sendMessage(String key, String message) {
         CompletableFuture<SendResult<String, String>> future = kafkaTemplate.send(TOPIC, key, message);
 
-        future.whenComplete((result, exception) -> {
+        return future.whenComplete((result, exception) -> {
             if (exception == null) {
-                log.info("Message sent successfully!");
-                log.info("Topic: {}", result.getRecordMetadata().topic());
-                log.info("Partition: {}", result.getRecordMetadata().partition());
-                log.info("Offset: {}", result.getRecordMetadata().offset());
+                log.info(
+                        "Message successfully published. Topic: {}, Partition: {}, Offset: {}",
+                        result.getRecordMetadata().topic(),
+                        result.getRecordMetadata().partition(),
+                        result.getRecordMetadata().offset()
+                );
             } else {
-                log.warn("Message publishing failed: {}", exception.getMessage());
+                log.error("Kafka message publishing failed. Key: {}", key, exception);
             }
         });
+    }
 
-        return future;
+    public void sendOrderEvent(OrderEvent orderEvent) {
+        kafkaTemplateWithObject.send(TOPIC, orderEvent.orderId(), orderEvent);
     }
 }

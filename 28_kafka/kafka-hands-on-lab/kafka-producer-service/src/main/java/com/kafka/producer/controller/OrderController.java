@@ -1,5 +1,6 @@
 package com.kafka.producer.controller;
 
+import com.kafka.producer.model.OrderEvent;
 import com.kafka.producer.service.KafkaProducerService;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,5 +35,12 @@ public class OrderController {
         }
 
         return "100 messages submitted!";
+    }
+
+    @PostMapping("/json")
+    public String createJsonOrder(@RequestBody OrderEvent orderEvent) {
+        producerService.sendOrderEvent(orderEvent);
+
+        return "JSON order event publishing initiated!";
     }
 }
