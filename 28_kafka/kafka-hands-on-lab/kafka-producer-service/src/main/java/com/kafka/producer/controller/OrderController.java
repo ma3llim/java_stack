@@ -16,7 +16,7 @@ public class OrderController {
     public String createOrder(@RequestParam String orderId, @RequestBody String order) {
         producerService.sendMessage(orderId, order);
 
-        return "Order event sent to Kafka successfully!";
+        return "Order publishing initiated!";
     }
 
 
