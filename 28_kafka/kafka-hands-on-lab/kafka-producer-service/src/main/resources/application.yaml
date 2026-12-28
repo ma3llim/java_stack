@@ -17,5 +17,7 @@ spring:
           size: 16384
         linger:
           ms: 10
+        compression:
+          type: lz4
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.apache.kafka.common.serialization.StringSerializer
