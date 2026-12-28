@@ -8,6 +8,8 @@ spring:
       acks: all
       retries: 10
       properties:
+        enables:
+          idempotence: true
         retry:
           backoff:
             ms: 1000
