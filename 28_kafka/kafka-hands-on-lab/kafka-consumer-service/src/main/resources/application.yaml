@@ -20,3 +20,6 @@ spring:
         spring.json.value.default.type: com.kafka.kafka_consumer_service.model.OrderEvent
         spring.json.trusted.packages: com.kafka.kafka_consumer_service.model
         spring.json.use.type.headers: false
+
+    listener:
+      ack-mode: manual
