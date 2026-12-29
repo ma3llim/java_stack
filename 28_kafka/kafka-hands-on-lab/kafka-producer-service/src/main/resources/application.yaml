@@ -2,6 +2,18 @@ spring:
   application:
     name: kafka-producer-service
 
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kafka_outbox
+    username: kafka_user
+    password: kafka_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+
   kafka:
     bootstrap-servers: localhost:9092,localhost:9096,localhost:9097
     producer:
