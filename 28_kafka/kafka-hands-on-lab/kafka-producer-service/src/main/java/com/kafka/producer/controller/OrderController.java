@@ -2,6 +2,7 @@ package com.kafka.producer.controller;
 
 import com.kafka.producer.model.OrderEvent;
 import com.kafka.producer.service.KafkaProducerService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -42,5 +43,12 @@ public class OrderController {
         producerService.sendOrderEvent(orderEvent);
 
         return "JSON order event publishing initiated!";
+    }
+
+    @PostMapping("/transaction")
+    public ResponseEntity<String> publishTransaction(@RequestBody OrderEvent event) {
+        producerService.publishOrderEvents(event);
+
+        return ResponseEntity.ok("Transactional events published successfully");
     }
 }

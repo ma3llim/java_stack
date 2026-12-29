@@ -51,4 +51,31 @@ public class KafkaProducerService {
     public void sendOrderEvent(OrderEvent orderEvent) {
         kafkaTemplateWithObject.send(TOPIC, orderEvent.orderId(), orderEvent);
     }
+
+    public void publishOrderEvents(OrderEvent event) {
+        kafkaTemplateWithObject.executeInTransaction(operations -> {
+            try {
+                operations.send(
+                        "orders-processed-topic",
+                        event.orderId(),
+                        event
+                ).get();
+
+                operations.send(
+                        "payments-requested-topic",
+                        event.orderId(),
+                        event
+                ).get();
+
+                log.info(
+                        "Both events published inside Kafka transaction for order: {}",
+                        event.orderId()
+                );
+
+                return true;
+            } catch (Exception exception) {
+                throw new RuntimeException("Kafka transaction failed", exception);
+            }
+        });
+    }
 }

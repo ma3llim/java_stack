@@ -8,8 +8,24 @@ import org.springframework.kafka.config.TopicBuilder;
 @Configuration
 public class KafkaTopicConfig {
     @Bean
-    public NewTopic orderTopic(){
+    public NewTopic orderTopic() {
         return TopicBuilder.name("orders-topic")
+                .partitions(3)
+                .replicas(3)
+                .build();
+    }
+
+    @Bean
+    public NewTopic ordersProcessedTopic() {
+        return TopicBuilder.name("orders-processed-topic")
+                .partitions(3)
+                .replicas(3)
+                .build();
+    }
+
+    @Bean
+    public NewTopic paymentsRequestedTopic() {
+        return TopicBuilder.name("payments-requested-topic")
                 .partitions(3)
                 .replicas(3)
                 .build();
