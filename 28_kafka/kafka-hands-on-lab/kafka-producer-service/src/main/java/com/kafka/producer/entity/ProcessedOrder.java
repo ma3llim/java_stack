@@ -1,4 +1,4 @@
-package com.kafka.kafka_consumer_service.entity;
+package com.kafka.producer.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
