@@ -1,6 +1,17 @@
 server:
   port: 8081
 spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kafka_practice
+    username: kafka_user
+    password: kafka_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
   application:
     name: kafka-consumer-service
 
