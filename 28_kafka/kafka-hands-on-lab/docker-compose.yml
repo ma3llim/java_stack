@@ -142,6 +142,35 @@ services:
       - kafka-2
       - kafka-3
 
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    hostname: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: kafka_practice
+      POSTGRES_USER: kafka_user
+      POSTGRES_PASSWORD: kafka_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U kafka_user -d kafka_practice" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:latest
+    container_name: adminer
+    ports:
+      - "8086:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    depends_on:
+      - postgres
+    restart: unless-stopped
 
 volumes:
   controller-1-data:
@@ -150,3 +179,4 @@ volumes:
   kafka-1-data:
   kafka-2-data:
   kafka-3-data:
+  postgres-data:
