@@ -1,4 +1,7 @@
 services:
+  # =========================
+  # KRaft Controllers
+  # =========================
   controller-1:
     image: apache/kafka:latest
     container_name: controller-1
@@ -44,6 +47,9 @@ services:
     volumes:
       - controller-3-data:/var/lib/kafka/data
 
+  # =========================
+  # Kafka Broker 1
+  # =========================
   kafka-1:
     image: apache/kafka:latest
     container_name: kafka-1
@@ -53,24 +59,45 @@ services:
     environment:
       KAFKA_NODE_ID: 4
       KAFKA_PROCESS_ROLES: broker
+
       KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9092
       KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-1:29092,EXTERNAL://localhost:9092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:SSL,EXTERNAL:SSL,CONTROLLER:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@controller-1:9093,2@controller-2:9093,3@controller-3:9093
+
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
+
+      # TLS
+      KAFKA_SSL_KEYSTORE_TYPE: PKCS12
+      KAFKA_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/kafka-1.keystore.p12
+      KAFKA_SSL_KEYSTORE_PASSWORD: kafka123
+      KAFKA_SSL_KEY_PASSWORD: kafka123
+
+      KAFKA_SSL_TRUSTSTORE_TYPE: PKCS12
+      KAFKA_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.truststore.p12
+      KAFKA_SSL_TRUSTSTORE_PASSWORD: kafka123
+      KAFKA_SSL_CLIENT_AUTH: none
+
       CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+
     depends_on:
       - controller-1
       - controller-2
       - controller-3
     volumes:
       - kafka-1-data:/var/lib/kafka/data
+      - ./security/tls/brokers:/etc/kafka/secrets:ro
+
+  # =========================
+  # Kafka Broker 2
+  # =========================
 
   kafka-2:
     image: apache/kafka:latest
@@ -81,24 +108,45 @@ services:
     environment:
       KAFKA_NODE_ID: 5
       KAFKA_PROCESS_ROLES: broker
+
       KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9092
       KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-2:29092,EXTERNAL://localhost:9096
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:SSL,EXTERNAL:SSL,CONTROLLER:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@controller-1:9093,2@controller-2:9093,3@controller-3:9093
+
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
+
+      # TLS
+      KAFKA_SSL_KEYSTORE_TYPE: PKCS12
+      KAFKA_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/kafka-2.keystore.p12
+      KAFKA_SSL_KEYSTORE_PASSWORD: kafka123
+      KAFKA_SSL_KEY_PASSWORD: kafka123
+
+      KAFKA_SSL_TRUSTSTORE_TYPE: PKCS12
+      KAFKA_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.truststore.p12
+      KAFKA_SSL_TRUSTSTORE_PASSWORD: kafka123
+      KAFKA_SSL_CLIENT_AUTH: none
+
       CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+
     depends_on:
       - controller-1
       - controller-2
       - controller-3
     volumes:
       - kafka-2-data:/var/lib/kafka/data
+      - ./security/tls/brokers:/etc/kafka/secrets:ro
+
+  # =========================
+  # Kafka Broker 3
+  # =========================
 
   kafka-3:
     image: apache/kafka:latest
@@ -109,24 +157,45 @@ services:
     environment:
       KAFKA_NODE_ID: 6
       KAFKA_PROCESS_ROLES: broker
+
       KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9092
       KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka-3:29092,EXTERNAL://localhost:9097
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:SSL,EXTERNAL:SSL,CONTROLLER:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@controller-1:9093,2@controller-2:9093,3@controller-3:9093
+
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 3
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 2
       KAFKA_DEFAULT_REPLICATION_FACTOR: 3
       KAFKA_MIN_INSYNC_REPLICAS: 2
+
+      # TLS
+      KAFKA_SSL_KEYSTORE_TYPE: PKCS12
+      KAFKA_SSL_KEYSTORE_LOCATION: /etc/kafka/secrets/kafka-3.keystore.p12
+      KAFKA_SSL_KEYSTORE_PASSWORD: kafka123
+      KAFKA_SSL_KEY_PASSWORD: kafka123
+
+      KAFKA_SSL_TRUSTSTORE_TYPE: PKCS12
+      KAFKA_SSL_TRUSTSTORE_LOCATION: /etc/kafka/secrets/kafka.broker.truststore.p12
+      KAFKA_SSL_TRUSTSTORE_PASSWORD: kafka123
+      KAFKA_SSL_CLIENT_AUTH: none
+
       CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+
     depends_on:
       - controller-1
       - controller-2
       - controller-3
     volumes:
       - kafka-3-data:/var/lib/kafka/data
+      - ./security/tls/brokers:/etc/kafka/secrets:ro
+
+  # =========================
+  # Kafka UI
+  # =========================
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -135,12 +204,14 @@ services:
       - "8085:8080"
     environment:
       DYNAMIC_CONFIG_ENABLED: "true"
-      KAFKA_CLUSTERS_0_NAME: kafka-local-cluster
-      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-1:29092,kafka-2:29092,kafka-3:29092
     depends_on:
       - kafka-1
       - kafka-2
       - kafka-3
+
+  # =========================
+  # PostgreSQL
+  # =========================
 
   postgres:
     image: postgres:17
@@ -155,11 +226,15 @@ services:
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U kafka_user -d kafka_practice" ]
+      test: ["CMD-SHELL", "pg_isready -U kafka_user -d kafka_practice"]
       interval: 10s
       timeout: 5s
       retries: 5
     restart: unless-stopped
+
+  # =========================
+  # Adminer
+  # =========================
 
   adminer:
     image: adminer:latest
@@ -171,6 +246,10 @@ services:
     depends_on:
       - postgres
     restart: unless-stopped
+
+# =========================
+# Volumes
+# =========================
 
 volumes:
   controller-1-data:

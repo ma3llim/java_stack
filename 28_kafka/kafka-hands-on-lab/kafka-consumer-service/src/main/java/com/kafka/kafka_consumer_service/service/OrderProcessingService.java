@@ -1,8 +1,11 @@
 package com.kafka.kafka_consumer_service.service;
 
+import com.kafka.kafka_consumer_service.entity.ProcessedOrder;
 import com.kafka.kafka_consumer_service.repository.ProcessedOrderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
 
 @Service
 public class OrderProcessingService {
@@ -19,7 +22,7 @@ public class OrderProcessingService {
         }
 
         // Perform business processing here.
-        // repository.save(new ProcessedOrder(orderId, LocalDateTime.now()));
+        repository.save(new ProcessedOrder(orderId, LocalDateTime.now()));
 
         return true;
     }

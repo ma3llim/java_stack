@@ -16,6 +16,15 @@ spring:
 
   kafka:
     bootstrap-servers: localhost:9092,localhost:9096,localhost:9097
+
+    # Common security configuration: Producer and AdminClient
+    properties:
+      security.protocol: SSL
+      ssl.truststore.type: PKCS12
+      ssl.truststore.location: F:/java_stack/java/28_kafka/kafka-hands-on-lab/security/tls/clients/kafka.client.truststore.p12
+      ssl.truststore.password: kafka123
+      ssl.endpoint.identification.algorithm: https
+
     producer:
       transaction-id-prefix: order-producer-${random.uuid}-
       acks: all

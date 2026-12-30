@@ -1,0 +1,20 @@
+# Kafka TLS Security
+security/tls/ca/ca-key.pem
+security/tls/**/*.key
+security/tls/**/*.pem
+security/tls/**/*.jks
+security/tls/**/*.p12
+
+# Certificate and credential files
+*.keystore
+*.truststore
+*.p12
+# Kafka TLS Security
+security/tls/**/*.key
+security/tls/**/*.pem
+security/tls/**/*.crt
+security/tls/**/*.csr
+security/tls/**/*.srl
+security/tls/**/*.ext
+security/tls/**/*.p12
+security/tls/**/*.jks
